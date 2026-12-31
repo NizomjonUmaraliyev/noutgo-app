@@ -175,6 +175,8 @@ table.t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:
 .cmp{table-layout:fixed;width:100%}.cmp th,.cmp td{overflow-wrap:anywhere;word-break:break-word}.cmp th{width:30%;color:var(--muted);font-weight:500}.cmp td{width:35%}.better{color:var(--ok);font-weight:700}
 .closed{padding:60px 24px;text-align:center}
 /* skeleton */
+.brand .sk,.srow .sk,.chips .sk,.skc .sk{display:block;flex:none}.grid .card.skc{gap:8px;padding-bottom:14px;animation:none;opacity:1;transform:none}.skc .sk{background-image:linear-gradient(90deg,var(--soft) 25%,color-mix(in srgb,var(--muted) 20%,var(--soft)) 50%,var(--soft) 75%)}.skc .sk{height:12px;border-radius:6px;margin-left:5px}.skc .skp{height:auto;aspect-ratio:4/3;border-radius:10px;margin:0 0 4px}.brand .skm,.skc .skm{height:16px}.chips .skh{width:98px;height:38px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){.sk{animation:none!important}}
 /* motion — short, quiet, and off when the user prefers reduced motion */
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -205,10 +207,41 @@ button:active,.card:active{transform:scale(.97)}
 .menu button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;color:var(--fg);font:inherit;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left}.menu button:last-child{border:0}
 .card{content-visibility:auto;contain-intrinsic-size:auto 230px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* sort + filter sheet (price range from 21st 26539, rewritten in our style) */
+.fsheet h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.fhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.fclr{border:0;background:var(--bg);color:var(--fg);box-shadow:var(--shadow);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;display:inline-flex;gap:5px;align-items:center}.fclr svg{width:15px;height:15px}.fclr[disabled]{opacity:.4;pointer-events:none}
+.fgrp{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.flb{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}.fchips .chip{background:var(--soft);box-shadow:none}.fchips .chip.on{background:var(--btn);color:var(--btn-fg)}
+.fval{display:flex;align-items:baseline;gap:8px;font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.fval span{color:var(--muted);font-weight:500;font-size:18px}
+.fsom{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.rng{position:relative;height:32px;margin:8px 0 2px;touch-action:none}
+.rng .tr,.rng .fl{position:absolute;top:50%;height:6px;margin-top:-3px;border-radius:3px}.rng .tr{left:13px;right:13px;background:var(--soft)}.rng .fl{background:var(--btn)}
+.sheet .rng input{position:absolute;inset:0;width:100%;height:32px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;outline:none}
+.rng input::-webkit-slider-runnable-track{background:none;border:0}.rng input::-moz-range-track{background:none;border:0}
+.rng input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:2px solid var(--btn);box-shadow:0 1px 3px rgba(14,14,14,.22);transition:transform .15s ease}
+.rng input::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--btn);box-shadow:0 1px 3px rgba(14,14,14,.22);transition:transform .15s ease}
+.rng input:active::-webkit-slider-thumb,.rng input:focus-visible::-webkit-slider-thumb{transform:scale(1.15)}.rng input:active::-moz-range-thumb{transform:scale(1.15)}
+.fticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding:0 2px}
+.fgo{width:100%;margin-top:4px;padding:15px;border-radius:999px;font-size:15px}
+.sortb{position:relative}.sortb .bdg{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--btn-fg);box-shadow:0 0 0 2px var(--btn)}
+.chip.fx svg{width:14px;height:14px;margin-right:-3px}
+@media (prefers-reduced-motion:reduce){.rng input::-webkit-slider-thumb,.rng input::-moz-range-thumb{transition:none}}
+/* look 7 "Qora-oq soft": owner-only preview, on only when data-look="7" (set for S.me.role==="admin") */
+:root[data-look="7"]{--up:0 0 0 1px rgba(14,14,14,.045),0 1px 1px rgba(14,14,14,.05),0 3px 6px rgba(14,14,14,.05),0 12px 26px -6px rgba(14,14,14,.13),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(14,14,14,.035);--dn:inset 0 0 0 1px rgba(14,14,14,.05),inset 0 2px 4px rgba(14,14,14,.09),inset 0 6px 14px rgba(14,14,14,.045),0 1px 0 #fff;--solid-bg:linear-gradient(180deg,rgba(255,255,255,.19),rgba(255,255,255,.04) 52%,transparent),#0E0E0E;--solid:0 0 0 1px #0E0E0E,0 1px 2px rgba(14,14,14,.35),0 5px 10px -2px rgba(14,14,14,.28),0 14px 24px -8px rgba(14,14,14,.38),inset 0 1.5px 0 rgba(255,255,255,.26),inset 0 -2px 3px rgba(0,0,0,.55)}
+:root[data-look="7"][data-theme="dark"]{--up:0 0 0 1px rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5),0 10px 24px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);--dn:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 2px 5px rgba(0,0,0,.6),inset 0 6px 14px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.04);--solid-bg:linear-gradient(180deg,#FFFFFF,#E4E2DD);--solid:0 0 0 1px rgba(255,255,255,.4),0 1px 2px rgba(0,0,0,.5),0 6px 14px -4px rgba(0,0,0,.6),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(14,14,14,.18)}
+[data-look="7"] .card,[data-look="7"] .mgrp,[data-look="7"] .fgrp{border-color:transparent;box-shadow:var(--up)}
+[data-look="7"] .chip,[data-look="7"] .icb,[data-look="7"] .sortb.ghostb,[data-look="7"] .sect,[data-look="7"] .promo,[data-look="7"] .tabs,[data-look="7"] .brand img,[data-look="7"] .fclr{box-shadow:var(--up)}
+[data-look="7"] .fchips .chip{box-shadow:var(--up);background:var(--bg)}
+[data-look="7"] .cw,[data-look="7"] .search,[data-look="7"] .tile,[data-look="7"] .field input,[data-look="7"] .field select,[data-look="7"] .rng .tr{box-shadow:var(--dn)}
+[data-look="7"] .search{background:var(--page)}
+[data-look="7"] .sortb:not(.ghostb),[data-look="7"] .chip.on,[data-look="7"] .fchips .chip.on,[data-look="7"] .mainbtn,[data-look="7"] .rng .fl{background:var(--solid-bg);box-shadow:var(--solid)}
+:root[data-look="7"][data-theme="light"] .hero{background:var(--solid-bg);box-shadow:var(--solid)}
 </style>
 </head>
 <body>
-<div id="app"><div style="padding:12px"><div class="sk" style="height:64px;margin-bottom:12px"></div><div class="grid" style="padding:0"><div class="sk" style="height:190px"></div><div class="sk" style="height:190px"></div><div class="sk" style="height:190px"></div><div class="sk" style="height:190px"></div></div></div></div>
+<div id="app"><div role="status" aria-label="Yuklanmoqda"><div class="top" aria-hidden="true"><div class="brand"><span class="sk" style="width:40px;height:40px;border-radius:12px"></span><div><span class="sk" style="width:104px;height:11px"></span><span class="sk skm" style="width:88px;margin-top:7px"></span></div></div><div class="srow"><span class="sk" style="flex:1;height:46px"></span><span class="sk" style="width:46px;height:46px"></span><span class="sk" style="width:46px;height:46px"></span></div></div><div class="sk" aria-hidden="true" style="height:132px;margin:6px 16px 0;border-radius:24px"></div><div class="chips" aria-hidden="true"><span class="sk skh"></span><span class="sk skh" style="width:124px"></span><span class="sk skh" style="width:132px"></span></div><div class="grid" aria-hidden="true" style="padding-top:22px"><div class="card skc"><span class="sk skp"></span><span class="sk" style="width:82%"></span><span class="sk" style="width:58%"></span><span class="sk skm" style="width:44%"></span></div><div class="card skc"><span class="sk skp"></span><span class="sk" style="width:82%"></span><span class="sk" style="width:58%"></span><span class="sk skm" style="width:44%"></span></div><div class="card skc"><span class="sk skp"></span><span class="sk" style="width:82%"></span><span class="sk" style="width:58%"></span><span class="sk skm" style="width:44%"></span></div><div class="card skc"><span class="sk skp"></span><span class="sk" style="width:82%"></span><span class="sk" style="width:58%"></span><span class="sk skm" style="width:44%"></span></div></div></div></div>
 <nav class="tabs" id="tabs" hidden></nav>
 <div class="toast" id="toast"></div>
 <script>
@@ -217,7 +250,7 @@ const tg = window.Telegram?.WebApp;
 const REG = ["Toshkent sh.","Toshkent vil.","Samarqand","Buxoro","Farg'ona","Andijon","Namangan","Qashqadaryo","Surxondaryo","Xorazm","Navoiy","Jizzax","Sirdaryo","Qoraqalpog'iston"];
 const S = { tab:"home", screen:"home", filter:"all", sort:"price", q:"", items:[], deals:{}, me:null, pid:null,
   form:{delivery:"pickup", pay:"full", region:"", city:"", office:"", name:"", phone:""}, offices:null,
-  order:null, receipt:null, orders:[], card:"", holder:"", dash:null, aorders:null, ausers:null, asub:"orders", offerMsg:{}, cmp:["",""], fb:{} };
+  order:null, receipt:null, orders:[], card:"", holder:"", dash:null, aorders:null, ausers:null, asub:"orders", offerMsg:{}, cmp:["",""], fb:{}, flt:{lo:null,hi:null,ram:[],brand:[]} };
 const confirm = q => new Promise(r => tg?.showConfirm ? tg.showConfirm(q, ok=>r(!!ok)) : r(window.confirm(q)));
 const $ = id => document.getElementById(id);
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -256,6 +289,14 @@ const IC = {
   plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7ZM12 17v5"/></svg>'
 };
 const SORTS = {price:"Arzonidan qimmatiga", price_d:"Qimmatidan arzoniga", new:"Eng yangi e'lonlar"};
+// Sort + filter sheet: price range, RAM and brand apply to laptops only (accessories are hidden while a filter is on).
+const brandOf = p => String(p.model).replace(/^Original\s+/i,"").split(/\s+/)[0] || "";
+const fActive = f => f.lo!=null || f.hi!=null || f.ram.length>0 || f.brand.length>0;
+const fCount = f => (f.lo!=null||f.hi!=null?1:0) + (f.ram.length?1:0) + (f.brand.length?1:0);
+const fBounds = () => { const v=S.items.filter(p=>p.category==="laptop"&&p.price).map(p=>p.price); if(!v.length) return [0,0];
+  return [Math.floor(Math.min(...v)/10)*10, Math.ceil(Math.max(...v)/10)*10]; };
+const fMatch = (p, f) => p.category==="laptop" && (f.lo==null || (p.price!=null && p.price>=f.lo)) && (f.hi==null || (p.price!=null && p.price<=f.hi))
+  && (!f.ram.length || f.ram.includes(p.ram)) && (!f.brand.length || f.brand.includes(brandOf(p)));
 // Card title/subtitle from "Microsoft Surface Laptop 5 13.5" — i7 12-avlod | 16GB/256GB".
 const parts = p => String(p.model).replace(/\s*\(.*?\)/g,"").split(/\s+—\s+/);
 const title = p => parts(p)[0].replace(/^(Microsoft|Apple)\s+/,"").replace("Original Microsoft ","Original ");
@@ -359,7 +400,7 @@ function home(){
   const match = p => f==="all" || (f==="laptop"&&isL(p)) || (f==="acc"&&!isL(p)) || (f==="ram16"&&isL(p)&&p.ram>=16) || (f==="sale"&&cut(p)>0) || (budget&&isL(p)&&p.price>=budget[0]&&p.price<budget[1]);
   const found = p => !q || (p.model+" "+(p.cpu||"")+" "+(p.ram||"")+"gb "+(p.ssd||"")+" "+(p.color||"")).toLowerCase().includes(q);
   const cmp = {price:(x,y)=>(x.price??9e9)-(y.price??9e9), price_d:(x,y)=>(y.price??-1)-(x.price??-1), new:(x,y)=>msgId(y)-msgId(x)}[S.sort];
-  const list = S.items.filter(match).filter(found).sort((x,y)=>(!!x.held-!!y.held)||cmp(x,y)); // held ("Band") laptops after the free ones
+  const fa = fActive(S.flt), list = S.items.filter(match).filter(p=>!fa||fMatch(p,S.flt)).filter(found).sort((x,y)=>(!!x.held-!!y.held)||cmp(x,y)); // held ("Band") laptops after the free ones
   const L = list.filter(isL), A = list.filter(p=>!isL(p));
   const nL = S.items.filter(isL).length, nA = S.items.length-nL;
   const F=[["all","Hammasi",S.items.length],["laptop","Noutbuklar",nL],["acc","Aksessuarlar",nA],["lt250","250$ gacha"],["250350","250–350$"],["gt350","350$+"],["ram16","16GB+ RAM"]];
@@ -370,17 +411,48 @@ function home(){
     <span class="pr ${p.price||p.som?"":"t"}">${p.price||p.som?`${money(p)}${somHint(p)?`<small>${somHint(p)}</small>`:""}`:esc(p.price_text||"Narxini so'rang")}</span></span></button>`;
   const sec = (title, arr, off=0) => arr.length ? `<div class="sh"><h2>${title}</h2><span>${arr.length} ta</span></div><div class="grid">${arr.map((p,i)=>card(p,i+off)).join("")}</div>` : "";
   return `<div class="top"><div class="brand"><img src="${API}?a=logo" alt="" onerror="this.style.visibility='hidden'"><div><small>${name?`Assalomu alaykum, ${name}`:"Assalomu alaykum"}</small><b>noutgo_uz</b></div><span class="sp"></span>${S.home==="missed"?`<button class="icb" data-homescreen aria-label="Bosh ekranga qo'shish">${IC.pin}</button>`:""}<button class="icb" data-theme-toggle aria-label="Mavzu: ${THEME_NAME[themePref()]}" title="Mavzu: ${THEME_NAME[themePref()]}">${IC[themePref()==="auto"?"auto":themePref()==="light"?"sun":"moon"]}</button><button class="icb" data-menu aria-label="Menyu">${IC.menu}</button></div>
-  <div class="srow"><label class="search">${IC.search}<input id="q" type="search" placeholder="Model, protsessor, RAM…" value="${esc(S.q)}"></label><button class="sortb ghostb" data-cmpwith="" aria-label="Solishtirish">${IC.compare}</button><button class="sortb" data-sortsheet aria-label="Saralash">${IC.sort}</button></div></div>
+  <div class="srow"><label class="search">${IC.search}<input id="q" type="search" placeholder="Model, protsessor, RAM…" value="${esc(S.q)}"></label><button class="sortb ghostb" data-cmpwith="" aria-label="Solishtirish">${IC.compare}</button><button class="sortb" data-sortsheet aria-label="Saralash va filtr${fa?` (${fCount(S.flt)} ta filtr)`:""}">${IC.sort}${fa?`<i class="bdg" aria-hidden="true"></i>`:""}</button></div></div>
   ${S.me && !S.me.live ? `<div class="test">🧪 Test rejimi — faqat testerlar ko'radi</div>`:""}
   ${!q && f==="all" ? `<div class="hero"><small>Tekshirilgan · b/u</small><h1>Premium noutbuklar</h1><p>Original zaryadka · 2 hafta kafolat · BTS orqali butun O'zbekiston</p></div>`:""}
   ${S.me?.discount ? `<div class="promo">🎁 Birinchi noutbukingizga <b>${so(S.me.discount)} so'm</b> chegirma — avtomatik.</div>`:""}
-  <div class="chips">${F.map(([k,t,n])=>`<button class="chip ${S.filter===k?"on":""}" data-filter="${k}">${t}${n!=null?`<i>${n}</i>`:""}</button>`).join("")}</div>
+  <div class="chips">${fa?`<button class="chip on fx" data-freset aria-label="Filtrni olib tashlash">Filtr · ${fCount(S.flt)} ${ICP.x}</button>`:""}${F.map(([k,t,n])=>`<button class="chip ${S.filter===k&&!(fa&&k==="all")?"on":""}" data-filter="${k}">${t}${n!=null?`<i>${n}</i>`:""}</button>`).join("")}</div>
   ${list.length ? sec("Noutbuklar", L) + sec("Aksessuarlar", A, L.length) : `<div class="empty">${stk("🔍")}Hech narsa topilmadi.<br><small>Boshqa filtr yoki so'z bilan qidiring.</small></div>`}`;
 }
 function sortSheet(){
   haptic();
-  document.body.insertAdjacentHTML("beforeend",`<div class="sheet-bg" id="sb"><div class="sheet menu"><h3 style="margin:0 0 6px">Saralash</h3>
-    ${Object.entries(SORTS).map(([k,t])=>`<button data-setsort="${k}">${S.sort===k?"●":"○"} <span>${t}</span></button>`).join("")}</div></div>`);
+  const [b0,b1]=fBounds(); S.fd={ sort:S.sort, lo:S.flt.lo, hi:S.flt.hi, ram:[...S.flt.ram], brand:[...S.flt.brand], b0, b1 };
+  document.body.insertAdjacentHTML("beforeend",`<div class="sheet-bg" id="sb"><div class="sheet msheet fsheet" role="dialog" aria-label="Saralash va filtr" id="fs"></div></div>`);
+  fSheetPaint();
+}
+function fSheetPaint(){
+  const d=S.fd, el=$("fs"); if(!el) return;
+  const L=S.items.filter(p=>p.category==="laptop"), rams=uniq(L.map(p=>p.ram).filter(Boolean)).sort((a,b)=>a-b);
+  const brands=uniq(L.map(brandOf).filter(Boolean)).map(b=>[b, L.filter(p=>brandOf(p)===b).length]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const lo=d.lo??d.b0, hi=d.hi??d.b1, mid=Math.round((d.b0+d.b1)/20)*10, dirty=fActive(d)||d.sort!=="price";
+  el.innerHTML=`<i class="grab" aria-hidden="true"></i>
+   <div class="fhd"><h3>Saralash va filtr</h3><button class="fclr" data-freset ${dirty?"":"disabled"}>${ICP.x}Tozalash</button></div>
+   <div class="fgrp"><span class="flb">Saralash</span><div class="fchips">${Object.entries(SORTS).map(([k,t])=>`<button class="chip ${d.sort===k?"on":""}" data-setsort="${k}" aria-pressed="${d.sort===k}">${t}</button>`).join("")}</div></div>
+   ${d.b1>d.b0?`<div class="fgrp"><span class="flb" id="fpl">Narx</span><div class="fval" aria-live="polite"><b id="flo">${lo}$</b><span>–</span><b id="fhi">${hi}$</b></div><small class="fsom" id="fsom"></small>
+    <div class="rng"><i class="tr"></i><i class="fl" id="ffl"></i><input type="range" id="frl" min="${d.b0}" max="${d.b1}" step="10" value="${lo}" aria-label="Eng past narx" aria-describedby="fpl"><input type="range" id="frh" min="${d.b0}" max="${d.b1}" step="10" value="${hi}" aria-label="Eng yuqori narx" aria-describedby="fpl"></div>
+    <div class="fticks" aria-hidden="true"><span>${d.b0}$</span><span>${mid}$</span><span>${d.b1}$</span></div></div>`:""}
+   ${rams.length>1?`<div class="fgrp"><span class="flb">RAM</span><div class="fchips">${rams.map(r=>`<button class="chip ${d.ram.includes(r)?"on":""}" data-fram="${r}" aria-pressed="${d.ram.includes(r)}">${r} GB</button>`).join("")}</div></div>`:""}
+   ${brands.length>1?`<div class="fgrp"><span class="flb">Brend</span><div class="fchips">${brands.map(([b,n])=>`<button class="chip ${d.brand.includes(b)?"on":""}" data-fbrand="${esc(b)}" aria-pressed="${d.brand.includes(b)}">${esc(b)}<i>${n}</i></button>`).join("")}</div></div>`:""}
+   <button class="mainbtn fgo" data-fapply id="fgo"></button>`;
+  const l=$("frl"), h=$("frh");
+  const move = e => { let a=Number(l.value), b=Number(h.value);
+    if(a>b){ if(e?.target===l){ a=b; l.value=a; } else { b=a; h.value=b; } }
+    d.lo = a<=d.b0 ? null : a; d.hi = b>=d.b1 ? null : b; fSheetLive(); };
+  if(l){ l.addEventListener("input", move); h.addEventListener("input", move); l.addEventListener("change", ()=>{ try{ tg?.HapticFeedback?.selectionChanged(); }catch(x){} }); h.addEventListener("change", ()=>{ try{ tg?.HapticFeedback?.selectionChanged(); }catch(x){} }); }
+  fSheetLive();
+}
+function fSheetLive(){
+  const d=S.fd, lo=d.lo??d.b0, hi=d.hi??d.b1, span=Math.max(1,d.b1-d.b0), rate=S.me?.rate||12000;
+  const fl=$("ffl"); if(fl){ const a=(lo-d.b0)/span, b=(hi-d.b0)/span; fl.style.left=`calc(13px + ${a} * (100% - 26px))`; fl.style.width=`calc(${b-a} * (100% - 26px))`;
+    $("flo").textContent=lo+"$"; $("fhi").textContent=hi+"$"; const m=n=>(n*rate/1e6).toFixed(1).replace(".",","); $("fsom").textContent=`≈${m(lo)} – ${m(hi)} mln so'm`;
+    const l=$("frl"); l.style.zIndex = lo>=d.b1-10 ? 3 : 1; }
+  const n=S.items.filter(p=>fActive(d)?fMatch(p,d):true).filter(p=>!fActive(d)||p.category==="laptop").length, g=$("fgo"), any=fActive(d);
+  const c=$("fs")?.querySelector("[data-freset]"); if(c) c.disabled=!(any||d.sort!=="price");
+  if(g){ g.disabled=n===0; g.textContent = n===0 ? "Mos noutbuk yoʻq" : any ? `${n} ta noutbukni koʻrsatish` : "Hammasini koʻrsatish"; }
 }
 function product(){
   const p = S.items.find(x=>x.sku===S.pid); if (!p) return `<div class="empty">Topilmadi</div>`;
@@ -634,7 +706,8 @@ function aStats(){
 }
 
 /* ---------- render ---------- */
-function render(){ if(!render._ready){ render._ready=1; requestAnimationFrame(()=>{ try{ tg?.ready?.(); }catch(x){} }); }
+function render(){ if(S.me?.role==="admin") document.documentElement.dataset.look="7"; else delete document.documentElement.dataset.look;
+  if(!render._ready){ render._ready=1; requestAnimationFrame(()=>{ try{ tg?.ready?.(); }catch(x){} }); }
   const s=S.screen;
   const app=$("app"); app.classList.remove("enter"); void app.offsetWidth; if(render._last!==s) app.classList.add("enter"); render._last=s;
   $("app").innerHTML = s==="home"?home(): s==="product"?product(): s==="compare"?compare(): s==="checkout"?checkout(): s==="pay"?pay(): s==="orders"?orders(): s==="ref"?ref(): s==="cb"?cbScreen(): dash();
@@ -742,7 +815,10 @@ document.addEventListener("click", async e=>{
   if("menu" in d) return menuSheet();
   if("themeToggle" in d){ $("sb")?.remove(); const next=THEMES[(THEMES.indexOf(themePref())+1)%3]; try{ localStorage.setItem("ng-theme",next); }catch(e){} haptic(); theme(); render(); toast("Mavzu: "+THEME_NAME[next]); return; }
   if("sortsheet" in d) return sortSheet();
-  if(d.setsort){ S.sort=d.setsort; $("sb")?.remove(); try{ tg?.HapticFeedback?.selectionChanged(); }catch(x){} return render(); }
+  if(d.setsort){ if(S.fd&&$("fs")){ S.fd.sort=d.setsort; try{ tg?.HapticFeedback?.selectionChanged(); }catch(x){} return fSheetPaint(); } S.sort=d.setsort; $("sb")?.remove(); return render(); }
+  if(d.fram||d.fbrand){ const k=d.fram?"ram":"brand", v=d.fram?Number(d.fram):d.fbrand, l=S.fd[k]; S.fd[k]=l.includes(v)?l.filter(x=>x!==v):[...l,v]; try{ tg?.HapticFeedback?.selectionChanged(); }catch(x){} return fSheetPaint(); }
+  if("freset" in d){ haptic(); if($("fs")){ Object.assign(S.fd,{sort:"price",lo:null,hi:null,ram:[],brand:[]}); return fSheetPaint(); } S.flt={lo:null,hi:null,ram:[],brand:[]}; return render(); }
+  if("fapply" in d){ const f=S.fd; S.sort=f.sort; S.flt={lo:f.lo,hi:f.hi,ram:f.ram,brand:f.brand}; if(fActive(S.flt)) S.filter="all"; S.fd=null; $("sb")?.remove(); haptic(); window.scrollTo({top:0}); return render(); }
   if("homescreen" in d){ tg.addToHomeScreen(); return; }
   if(d.cmpwith!=null){ S.cmp=[d.cmpwith||S.cmp?.[0]||"",""]; S.from=null; return go("compare"); }
   if("offer" in d) return offerSheet();
