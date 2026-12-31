@@ -228,13 +228,18 @@ button:active,.card:active{transform:scale(.97)}
 .sortb{position:relative}.sortb .bdg{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--btn-fg);box-shadow:0 0 0 2px var(--btn)}
 .chip.fx svg{width:14px;height:14px;margin-right:-3px}
 @media (prefers-reduced-motion:reduce){.rng input::-webkit-slider-thumb,.rng input::-moz-range-thumb{transition:none}}
+/* share sheet: what is being shared on top, then one row per way to share it */
+.shp{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-bottom:10px}
+.shp .shi{flex:none;width:84px;height:63px;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--muted)}.shp .shi img{width:100%;height:100%;object-fit:cover;display:block}.shp .shi svg{width:26px;height:26px}
+.shp .shx{flex:1;min-width:0}.shp .shx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3;overflow-wrap:anywhere}.shp .shx small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shp .shx span{display:block;margin-top:4px;font-size:15px;font-weight:700}
+.shb{display:inline-flex;align-items:center;justify-content:center;gap:7px}.shb svg{width:17px;height:17px}
 /* look 7 "Qora-oq soft": owner-only preview, on only when data-look="7" (set for S.me.role==="admin") */
 :root[data-look="7"]{--up:0 0 0 1px rgba(14,14,14,.045),0 1px 1px rgba(14,14,14,.05),0 3px 6px rgba(14,14,14,.05),0 12px 26px -6px rgba(14,14,14,.13),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(14,14,14,.035);--dn:inset 0 0 0 1px rgba(14,14,14,.05),inset 0 2px 4px rgba(14,14,14,.09),inset 0 6px 14px rgba(14,14,14,.045),0 1px 0 #fff;--solid-bg:linear-gradient(180deg,rgba(255,255,255,.19),rgba(255,255,255,.04) 52%,transparent),#0E0E0E;--solid:0 0 0 1px #0E0E0E,0 1px 2px rgba(14,14,14,.35),0 5px 10px -2px rgba(14,14,14,.28),0 14px 24px -8px rgba(14,14,14,.38),inset 0 1.5px 0 rgba(255,255,255,.26),inset 0 -2px 3px rgba(0,0,0,.55)}
 :root[data-look="7"][data-theme="dark"]{--up:0 0 0 1px rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5),0 10px 24px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);--dn:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 2px 5px rgba(0,0,0,.6),inset 0 6px 14px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.04);--solid-bg:linear-gradient(180deg,#FFFFFF,#E4E2DD);--solid:0 0 0 1px rgba(255,255,255,.4),0 1px 2px rgba(0,0,0,.5),0 6px 14px -4px rgba(0,0,0,.6),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(14,14,14,.18)}
-[data-look="7"] .card,[data-look="7"] .mgrp,[data-look="7"] .fgrp{border-color:transparent;box-shadow:var(--up)}
+[data-look="7"] .card,[data-look="7"] .shp,[data-look="7"] .mgrp,[data-look="7"] .fgrp{border-color:transparent;box-shadow:var(--up)}
 [data-look="7"] .chip,[data-look="7"] .icb,[data-look="7"] .sortb.ghostb,[data-look="7"] .sect,[data-look="7"] .promo,[data-look="7"] .tabs,[data-look="7"] .brand img,[data-look="7"] .fclr{box-shadow:var(--up)}
 [data-look="7"] .fchips .chip{box-shadow:var(--up);background:var(--bg)}
-[data-look="7"] .cw,[data-look="7"] .search,[data-look="7"] .tile,[data-look="7"] .field input,[data-look="7"] .field select,[data-look="7"] .rng .tr{box-shadow:var(--dn)}
+[data-look="7"] .cw,[data-look="7"] .shi,[data-look="7"] .search,[data-look="7"] .tile,[data-look="7"] .field input,[data-look="7"] .field select,[data-look="7"] .rng .tr{box-shadow:var(--dn)}
 [data-look="7"] .search{background:var(--page)}
 [data-look="7"] .sortb:not(.ghostb),[data-look="7"] .chip.on,[data-look="7"] .fchips .chip.on,[data-look="7"] .mainbtn,[data-look="7"] .rng .fl{background:var(--solid-bg);box-shadow:var(--solid)}
 :root[data-look="7"][data-theme="light"] .hero{background:var(--solid-bg);box-shadow:var(--solid)}
@@ -375,15 +380,29 @@ async function share(kind, sku){
   tg?.openTelegramLink?.(`https://t.me/share/url?url=${encodeURIComponent(url)}`);
 }
 const MI = { chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/>',
+  send:'<path d="M20.5 3.5 10 14M20.5 3.5 14 20.5l-4-6.5-6.5-4 17-6.5Z"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
+  story:'<circle cx="12" cy="12" r="8.5" stroke-dasharray="4.2 2.5"/><path d="M12 8.5v7M8.5 12h7"/>',
   phone:'<path d="M5 4h3.5l1.5 4-2 1.3a10 10 0 0 0 6.7 6.7L16 14l4 1.5V19a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/>',
   info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
   channel:'<path d="M4 10v4h3l6 4V6L7 10H4ZM16.5 9a4 4 0 0 1 0 6"/>',
   site:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5Z"/>',
   insta:'<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/>' };
 const mIco = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
+const mRow = (attr, icon, title, hint) => `<button ${attr} class="mrow"><span class="mt">${icon}</span><span class="mx"><b>${title}</b><small>${hint}</small></span>${IC.next}</button>`;
+// Always the listed price here: a price agreed with one customer is never shared with others.
+function shareSheet(){
+  const p=S.items.find(x=>x.sku===S.pid); if(!p) return;
+  haptic();
+  const img=(p.thumbs||p.photos)[0], story=tg?.shareToStory&&tg.isVersionAtLeast?.("7.8")&&p.photos[0];
+  document.body.insertAdjacentHTML("beforeend",`<div class="sheet-bg" id="sb"><div class="sheet msheet" role="dialog" aria-label="Ulashish"><i class="grab" aria-hidden="true"></i>
+    <div class="shp"><span class="shi">${img?`<img src="${img}" alt="">`:p.category==="laptop"?IC.laptop:IC.plug}</span><span class="shx"><b>${esc(title(p))}</b>${sub(p)?`<small>${esc(sub(p))}</small>`:""}<span>${p.som?`${so(p.som)} so'm`:p.price+"$"}</span></span></div>
+    <div class="mgrp">${mRow("data-sendshare", mIco("send"), "Telegramda yuborish", "Doʻstingizga yoki guruhga")}${mRow(`data-copy="https://t.me/noutgo_robot?start=${esc(p.sku)}"`, mIco("link"), "Havolani nusxalash", "Istalgan ilovada yuborish uchun")}${story?mRow("data-story", mIco("story"), "Storiga qoʻyish", "Rasmi va narxi bilan"):""}</div>
+    <button class="mclose" data-close>Yopish</button></div></div>`);
+}
 function menuSheet(){
   haptic();
-  const row=(attr, icon, title, hint)=>`<button ${attr} class="mrow"><span class="mt">${icon}</span><span class="mx"><b>${title}</b><small>${hint}</small></span>${IC.next}</button>`;
+  const row=mRow;
   const phone=esc(S.me?.pickup?.phone||"+998 20 036 20 03"), tp=themePref();
   document.body.insertAdjacentHTML("beforeend",`<div class="sheet-bg" id="sb"><div class="sheet msheet" role="dialog" aria-label="Menyu"><i class="grab" aria-hidden="true"></i>
     <div class="mgrp">${row('data-go="admin"', mIco("chat"), "Adminga yozish", "Savol, narx yoki koʻrish — @noutgo")}${row('data-go="call"', mIco("phone"), phone, "Bosing — raqam nusxalanadi")}</div>
@@ -464,7 +483,7 @@ function product(){
 product.body = (p, deal, m) => `  <div class="sect"><h2>${esc(title(p))}</h2><p style="margin:0 0 6px;color:var(--muted);font-size:13.5px">${esc(sub(p))}${cname(p)?" · "+dot(p)+" "+esc(cname(p)):""}</p>${p.price?(p.som&&!deal?`<div class="price">${so(p.som)} so'm</div>`:`<div class="price">${priceOf(p)}$ <small>${somHint(p)}</small></div>`):`<div class="price">${esc(p.price_text)}</div>`}
    ${deal?`<div class="pill" style="margin-top:6px">🤝 Siz uchun kelishilgan narx (ro'yxatda ${p.price}$)</div>`:""}
    ${p.held?`<div class="heldn" role="status"><i></i><span>${p.held==="mine"?`<b>Siz uchun band.</b> Buyurtmangiz toʻlov yoki chek tekshiruvini kutmoqda — holatini «Buyurtmalar»da koʻring.`:`<b>Hozir band.</b> Boshqa mijoz buyurtma bergan va toʻlovi kutilmoqda. Toʻlov boʻlmasa, noutbuk yana sotuvga chiqadi.`}</span></div>`:""}
-   ${p.price?`<div class="row2" style="margin-top:10px">${p.category==="laptop"?`<button class="ghost" data-cmpwith="${p.sku}">⚖️ Solishtirish</button>`:""}<button class="ghost" data-share title="Ulashish">📤</button>${tg?.shareToStory&&tg.isVersionAtLeast?.("7.8")&&p.photos?.[0]?`<button class="ghost" data-story title="Storiga">📲</button>`:""}</div>`:""}${m?`<div class="msg">${m}</div>`:""}</div>
+   ${p.price?`<div class="row2" style="margin-top:10px">${p.category==="laptop"?`<button class="ghost" data-cmpwith="${p.sku}">⚖️ Solishtirish</button>`:""}<button class="ghost shb" data-share>${mIco("send")}Ulashish</button></div>`:""}${m?`<div class="msg">${m}</div>`:""}</div>
   ${p.category==="laptop"?`<div class="sect"><div class="tiles">${[["Protsessor",p.cpu],["RAM",p.ram?p.ram+" GB":null],["SSD",p.ssd],["Ekran",p.screen]].filter(x=>x[1]).map(([k,v])=>`<div class="tile"><span>${k}</span><b>${esc(String(v).replace(/\s*\(.*?\)/,""))}</b></div>`).join("")}</div></div>`:""}
   <div class="sect"><h3>Holati</h3><dl class="kv">
    ${p.battery?`<dt>Batareya</dt><dd>${p.battery}%${p.battery_hours?" · "+esc(p.battery_hours):""}<div class="bar"><i style="width:${p.battery}%"></i></div></dd>`:""}
@@ -825,8 +844,9 @@ document.addEventListener("click", async e=>{
   if("close" in d) return $("sb").remove();
   if("sendoffer" in d) return sendOffer();
   if(d.accept){ await api("accept",{sku:S.pid, price:Number(d.accept)}); S.deals[S.pid]=Number(d.accept); S.offerMsg[S.pid]=`🤝 Kelishdik: <b>${d.accept}$</b>.`; return render(); }
-  if("share" in d) return share("product", S.pid);
-  if("story" in d){ const p=S.items.find(x=>x.sku===S.pid); if(!p) return; haptic(); tg.shareToStory(p.photos[0], { text: `${short(p.model)} — ${priceOf(p)}$ · noutgo`, widget_link: { url: `https://t.me/noutgo_robot?startapp=${p.sku}`, name: "noutgo'da ko'rish" } }); return; }
+  if("share" in d) return shareSheet();
+  if("sendshare" in d){ $("sb")?.remove(); return share("product", S.pid); }
+  if("story" in d){ const p=S.items.find(x=>x.sku===S.pid); if(!p) return; $("sb")?.remove(); haptic(); tg.shareToStory(p.photos[0], { text: `${short(p.model)} — ${p.price}$ · noutgo`, widget_link: { url: `https://t.me/noutgo_robot?startapp=${p.sku}`, name: "noutgo'da ko'rish" } }); return; }
   if(d.go){ $("sb")?.remove(); const g=d.go; if(g==="admin") return tg?.openTelegramLink?.("https://t.me/noutgo"); if(g==="info") return tg?.openTelegramLink?.("https://t.me/noutgo_uz/1669"); if(g==="channel") return tg?.openTelegramLink?.("https://t.me/noutgo_uz"); if(g==="insta") return tg?.openLink ? tg.openLink("https://www.instagram.com/noutgo.uz/") : window.open("https://www.instagram.com/noutgo.uz/","_blank"); if(g==="site") return tg?.openLink ? tg.openLink("https://noutgo.uz") : window.open("https://noutgo.uz","_blank"); if(g==="call"){ try{ await navigator.clipboard.writeText((S.me?.pickup?.phone||"+998200362003").replace(/\s/g,"")); }catch(x){} return toast("📞 Raqam nusxalandi"); } }
   if("sharelink" in d){ if(tg?.shareMessage && tg.isVersionAtLeast?.("8.0")) return share("ref"); if(tg?.switchInlineQuery && tg.isVersionAtLeast?.("6.7")) return tg.switchInlineQuery("ref",["users","groups"]); tg?.openTelegramLink?.(`https://t.me/share/url?url=${encodeURIComponent(S.ref?.link||"")}&text=${encodeURIComponent(`noutgo'dan noutbuk oling — ${so(S.ref?.bonus||100000)} so'm chegirma bilan`)}`); return; }
   if(d.copy){ try{ await navigator.clipboard.writeText(d.copy); toast("Nusxalandi"); if(t.classList.contains("cpb")){ haptic(); t.classList.add("done"); clearTimeout(t._done); t._done=setTimeout(()=>t.classList.remove("done"),1800); } }catch(x){ toast(d.copy); } return; }
