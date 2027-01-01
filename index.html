@@ -185,7 +185,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:
 .enter>*{animation:up .28s cubic-bezier(.2,.7,.2,1) both}
 .enter>*:nth-child(2){animation-delay:.03s}.enter>*:nth-child(3){animation-delay:.06s}.enter>*:nth-child(4){animation-delay:.09s}.enter>*:nth-child(5){animation-delay:.12s}
 .grid .card{animation:up .32s cubic-bezier(.2,.7,.2,1) both}
-.grid .card:nth-child(2){animation-delay:.04s}.grid .card:nth-child(3){animation-delay:.08s}.grid .card:nth-child(4){animation-delay:.12s}.grid .card:nth-child(n+5){animation-delay:.16s}
+.grid .cardw:nth-child(2) .card{animation-delay:.04s}.grid .cardw:nth-child(3) .card{animation-delay:.08s}.grid .cardw:nth-child(4) .card{animation-delay:.12s}.grid .cardw:nth-child(n+5) .card{animation-delay:.16s}
 button,.card{transition:transform .12s ease,background-color .15s ease,border-color .15s ease}
 button:active,.card:active{transform:scale(.97)}
 .opt.on{animation:pop .25s ease both}
@@ -228,6 +228,16 @@ button:active,.card:active{transform:scale(.97)}
 .sortb{position:relative}.sortb .bdg{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--btn-fg);box-shadow:0 0 0 2px var(--btn)}
 .chip.fx svg{width:14px;height:14px;margin-right:-3px}
 @media (prefers-reduced-motion:reduce){.rng input::-webkit-slider-thumb,.rng input::-moz-range-thumb{transition:none}}
+/* saved laptops: ♥ on every card and next to the laptop's name; black when saved, one short pop */
+.cardw{position:relative;display:flex;min-width:0}.cardw>.card{flex:1}
+.hrt{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:none;color:var(--fg)}
+.hrt span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--bg) 92%,transparent);box-shadow:0 0 0 1px var(--line)}
+.hrt svg{width:17px;height:17px;fill:none;transition:fill .15s}.hrt[aria-pressed="true"] svg{fill:currentColor}
+.hrt.pop svg{animation:hpop .32s cubic-bezier(.2,1.6,.4,1)}@keyframes hpop{0%{transform:scale(.6)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+.cardw>.hrt{position:absolute;z-index:2;top:6px;right:6px}.cardw .tags{top:auto;bottom:8px}
+.pttl{display:flex;align-items:flex-start;gap:8px}.pttl h2{flex:1;min-width:0;overflow-wrap:anywhere}.pttl .hrt{margin:-8px -8px 0 0}.pttl .hrt span{width:38px;height:38px;background:var(--soft);box-shadow:none}.pttl .hrt svg{width:19px;height:19px}
+.chip svg.ch{width:14px;height:14px;fill:currentColor}.tag svg{width:12px;height:12px;vertical-align:-2px;margin-right:3px}
+@media (prefers-reduced-motion:reduce){.hrt.pop svg{animation:none}}
 /* share sheet: what is being shared on top, then one row per way to share it */
 .shp{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-bottom:10px}
 .shp .shi{flex:none;width:84px;height:63px;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--muted)}.shp .shi img{width:100%;height:100%;object-fit:cover;display:block}.shp .shi svg{width:26px;height:26px}
@@ -241,6 +251,7 @@ button:active,.card:active{transform:scale(.97)}
 [data-look="7"] .fchips .chip{box-shadow:var(--up);background:var(--bg)}
 [data-look="7"] .cw,[data-look="7"] .shi,[data-look="7"] .search,[data-look="7"] .tile,[data-look="7"] .field input,[data-look="7"] .field select,[data-look="7"] .rng .tr{box-shadow:var(--dn)}
 [data-look="7"] .search{background:var(--page)}
+[data-look="7"] .hrt span{box-shadow:var(--up)}[data-look="7"] .pttl .hrt span{background:var(--bg)}
 [data-look="7"] .sortb:not(.ghostb),[data-look="7"] .chip.on,[data-look="7"] .fchips .chip.on,[data-look="7"] .mainbtn,[data-look="7"] .rng .fl{background:var(--solid-bg);box-shadow:var(--solid)}
 :root[data-look="7"][data-theme="light"] .hero{background:var(--solid-bg);box-shadow:var(--solid)}
 </style>
@@ -255,7 +266,7 @@ const tg = window.Telegram?.WebApp;
 const REG = ["Toshkent sh.","Toshkent vil.","Samarqand","Buxoro","Farg'ona","Andijon","Namangan","Qashqadaryo","Surxondaryo","Xorazm","Navoiy","Jizzax","Sirdaryo","Qoraqalpog'iston"];
 const S = { tab:"home", screen:"home", filter:"all", sort:"price", q:"", items:[], deals:{}, me:null, pid:null,
   form:{delivery:"pickup", pay:"full", region:"", city:"", office:"", name:"", phone:""}, offices:null,
-  order:null, receipt:null, orders:[], card:"", holder:"", dash:null, aorders:null, ausers:null, asub:"orders", offerMsg:{}, cmp:["",""], fb:{}, flt:{lo:null,hi:null,ram:[],brand:[]} };
+  order:null, receipt:null, orders:[], card:"", holder:"", dash:null, aorders:null, ausers:null, asub:"orders", offerMsg:{}, cmp:["",""], fb:{}, fav:[], flt:{lo:null,hi:null,ram:[],brand:[]} };
 const confirm = q => new Promise(r => tg?.showConfirm ? tg.showConfirm(q, ok=>r(!!ok)) : r(window.confirm(q)));
 const $ = id => document.getElementById(id);
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -293,6 +304,9 @@ const IC = {
   next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
   plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7ZM12 17v5"/></svg>'
 };
+const HEART = '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20Z"/></svg>';
+const TI = { bat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="15" height="9" rx="2"/><path d="M21 10.5v3M6.5 10.5v3M10 10.5v3"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4L12 4ZM12 10v4.5M12 17h.01"/></svg>' };
 const SORTS = {price:"Arzonidan qimmatiga", price_d:"Qimmatidan arzoniga", new:"Eng yangi e'lonlar"};
 // Sort + filter sheet: price range, RAM and brand apply to laptops only (accessories are hidden while a filter is on).
 const brandOf = p => String(p.model).replace(/^Original\s+/i,"").split(/\s+/)[0] || "";
@@ -412,29 +426,33 @@ function menuSheet(){
 }
 
 /* ---------- catalog ---------- */
+function chipRow(){
+  const fa=fActive(S.flt), nL=laptops().length, nS=S.items.filter(favHas).length;
+  const F=[["all","Hammasi",S.items.length],...(nS?[["fav",HEART.replace("<svg",'<svg class="ch"')+"Saqlangan",nS]]:[]),["laptop","Noutbuklar",nL],["acc","Aksessuarlar",S.items.length-nL],["lt250","250$ gacha"],["250350","250–350$"],["gt350","350$+"],["ram16","16GB+ RAM"]];
+  return `<div class="chips">${fa?`<button class="chip on fx" data-freset aria-label="Filtrni olib tashlash">Filtr · ${fCount(S.flt)} ${ICP.x}</button>`:""}${F.map(([k,t,n])=>`<button class="chip ${S.filter===k&&!(fa&&k==="all")?"on":""}" data-filter="${k}">${t}${n!=null?`<i>${n}</i>`:""}</button>`).join("")}</div>`;
+}
 function home(){
+  if(S.filter==="fav" && !S.items.some(favHas)) S.filter="all";
   const f=S.filter, q=S.q.toLowerCase().trim();
   const budget = {lt250:[0,250], "250350":[250,350], gt350:[350,1e9]}[f];
   const isL = p => p.category==="laptop";
-  const match = p => f==="all" || (f==="laptop"&&isL(p)) || (f==="acc"&&!isL(p)) || (f==="ram16"&&isL(p)&&p.ram>=16) || (f==="sale"&&cut(p)>0) || (budget&&isL(p)&&p.price>=budget[0]&&p.price<budget[1]);
+  const match = p => f==="all" || (f==="fav"&&favHas(p)) || (f==="laptop"&&isL(p)) || (f==="acc"&&!isL(p)) || (f==="ram16"&&isL(p)&&p.ram>=16) || (f==="sale"&&cut(p)>0) || (budget&&isL(p)&&p.price>=budget[0]&&p.price<budget[1]);
   const found = p => !q || (p.model+" "+(p.cpu||"")+" "+(p.ram||"")+"gb "+(p.ssd||"")+" "+(p.color||"")).toLowerCase().includes(q);
   const cmp = {price:(x,y)=>(x.price??9e9)-(y.price??9e9), price_d:(x,y)=>(y.price??-1)-(x.price??-1), new:(x,y)=>msgId(y)-msgId(x)}[S.sort];
   const fa = fActive(S.flt), list = S.items.filter(match).filter(p=>!fa||fMatch(p,S.flt)).filter(found).sort((x,y)=>(!!x.held-!!y.held)||cmp(x,y)); // held ("Band") laptops after the free ones
   const L = list.filter(isL), A = list.filter(p=>!isL(p));
-  const nL = S.items.filter(isL).length, nA = S.items.length-nL;
-  const F=[["all","Hammasi",S.items.length],["laptop","Noutbuklar",nL],["acc","Aksessuarlar",nA],["lt250","250$ gacha"],["250350","250–350$"],["gt350","350$+"],["ram16","16GB+ RAM"]];
   const name = esc(tg?.initDataUnsafe?.user?.first_name || "");
-  const card = (p,i) => `<button class="card" data-open="${p.sku}"><span class="cw">${p.photos[0]?`<img class="ph" ${i<2?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="400" height="300" src="${(p.thumbs||p.photos)[0]}" alt="">`:`<span class="ph ph0">${isL(p)?IC.laptop:IC.plug}</span>`}
-    <span class="tags">${p.held?`<span class="tag hb"><i></i>${p.held==="mine"?"Siz uchun band":"Band"}</span>`:""}${p.defects?`<span class="tag w">⚠️ kamchilik</span>`:p.battery?`<span class="tag">🔋 ${p.battery}%</span>`:""}</span></span>
+  const card = (p,i) => `<div class="cardw"><button class="card" data-open="${p.sku}"><span class="cw">${p.photos[0]?`<img class="ph" ${i<2?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="400" height="300" src="${(p.thumbs||p.photos)[0]}" alt="">`:`<span class="ph ph0">${isL(p)?IC.laptop:IC.plug}</span>`}
+    <span class="tags">${p.held?`<span class="tag hb"><i></i>${p.held==="mine"?"Siz uchun band":"Band"}</span>`:""}${p.defects?`<span class="tag w">${TI.warn}kamchilik</span>`:p.battery?`<span class="tag">${TI.bat}${p.battery}%</span>`:""}</span></span>
     <span class="cbd"><span class="nm">${esc(title(p))}</span>${sub(p)?`<span class="sp">${esc(sub(p))}</span>`:""}
-    <span class="pr ${p.price||p.som?"":"t"}">${p.price||p.som?`${money(p)}${somHint(p)?`<small>${somHint(p)}</small>`:""}`:esc(p.price_text||"Narxini so'rang")}</span></span></button>`;
+    <span class="pr ${p.price||p.som?"":"t"}">${p.price||p.som?`${money(p)}${somHint(p)?`<small>${somHint(p)}</small>`:""}`:esc(p.price_text||"Narxini so'rang")}</span></span></button>${heart(p)}</div>`;
   const sec = (title, arr, off=0) => arr.length ? `<div class="sh"><h2>${title}</h2><span>${arr.length} ta</span></div><div class="grid">${arr.map((p,i)=>card(p,i+off)).join("")}</div>` : "";
   return `<div class="top"><div class="brand"><img src="${API}?a=logo" alt="" onerror="this.style.visibility='hidden'"><div><small>${name?`Assalomu alaykum, ${name}`:"Assalomu alaykum"}</small><b>noutgo_uz</b></div><span class="sp"></span>${S.home==="missed"?`<button class="icb" data-homescreen aria-label="Bosh ekranga qo'shish">${IC.pin}</button>`:""}<button class="icb" data-theme-toggle aria-label="Mavzu: ${THEME_NAME[themePref()]}" title="Mavzu: ${THEME_NAME[themePref()]}">${IC[themePref()==="auto"?"auto":themePref()==="light"?"sun":"moon"]}</button><button class="icb" data-menu aria-label="Menyu">${IC.menu}</button></div>
   <div class="srow"><label class="search">${IC.search}<input id="q" type="search" placeholder="Model, protsessor, RAM…" value="${esc(S.q)}"></label><button class="sortb ghostb" data-cmpwith="" aria-label="Solishtirish">${IC.compare}</button><button class="sortb" data-sortsheet aria-label="Saralash va filtr${fa?` (${fCount(S.flt)} ta filtr)`:""}">${IC.sort}${fa?`<i class="bdg" aria-hidden="true"></i>`:""}</button></div></div>
   ${S.me && !S.me.live ? `<div class="test">🧪 Test rejimi — faqat testerlar ko'radi</div>`:""}
   ${!q && f==="all" ? `<div class="hero"><small>Tekshirilgan · b/u</small><h1>Premium noutbuklar</h1><p>Original zaryadka · 2 hafta kafolat · BTS orqali butun O'zbekiston</p></div>`:""}
   ${S.me?.discount ? `<div class="promo">🎁 Birinchi noutbukingizga <b>${so(S.me.discount)} so'm</b> chegirma — avtomatik.</div>`:""}
-  <div class="chips">${fa?`<button class="chip on fx" data-freset aria-label="Filtrni olib tashlash">Filtr · ${fCount(S.flt)} ${ICP.x}</button>`:""}${F.map(([k,t,n])=>`<button class="chip ${S.filter===k&&!(fa&&k==="all")?"on":""}" data-filter="${k}">${t}${n!=null?`<i>${n}</i>`:""}</button>`).join("")}</div>
+  ${chipRow()}
   ${list.length ? sec("Noutbuklar", L) + sec("Aksessuarlar", A, L.length) : `<div class="empty">${stk("🔍")}Hech narsa topilmadi.<br><small>Boshqa filtr yoki so'z bilan qidiring.</small></div>`}`;
 }
 function sortSheet(){
@@ -480,10 +498,10 @@ function product(){
   const n=p.photos.length, th=p.thumbs||[];
   return `<div class="gal"><div class="gw"><div class="strip" id="strip">${p.photos.map((u,i)=>`<img ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async" src="${u}" style="background:var(--bg) url(${th[i]||""}) center/contain no-repeat" alt="${esc(title(p))} — rasm ${i+1}">`).join("")}</div>${n>1?`<span class="gal-n" id="gn" aria-live="polite">${pad2(1)} <span>/ ${pad2(n)}</span></span><div class="gal-nav"><button class="gal-a" data-gstep="-1" aria-label="Oldingi rasm">${IC.prev}</button><button class="gal-a" data-gstep="1" aria-label="Keyingi rasm">${IC.next}</button></div>`:""}</div>${n>1?`<div class="thumbs" id="thumbs" role="tablist" aria-label="Rasmlar">${p.photos.map((u,i)=>`<button role="tab" data-gi="${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" aria-label="Rasm ${i+1}"><img src="${th[i]||u}" alt="" loading="lazy" decoding="async"><b aria-hidden="true">${pad2(i+1)}</b></button>`).join("")}</div>`:""}</div>` + product.body(p, deal, m);
 }
-product.body = (p, deal, m) => `  <div class="sect"><h2>${esc(title(p))}</h2><p style="margin:0 0 6px;color:var(--muted);font-size:13.5px">${esc(sub(p))}${cname(p)?" · "+dot(p)+" "+esc(cname(p)):""}</p>${p.price?(p.som&&!deal?`<div class="price">${so(p.som)} so'm</div>`:`<div class="price">${priceOf(p)}$ <small>${somHint(p)}</small></div>`):`<div class="price">${esc(p.price_text)}</div>`}
+product.body = (p, deal, m) => `  <div class="sect"><div class="pttl"><h2>${esc(title(p))}</h2>${heart(p)}</div><p style="margin:0 0 6px;color:var(--muted);font-size:13.5px">${esc(sub(p))}${cname(p)?" · "+dot(p)+" "+esc(cname(p)):""}</p>${p.price?(p.som&&!deal?`<div class="price">${so(p.som)} so'm</div>`:`<div class="price">${priceOf(p)}$ <small>${somHint(p)}</small></div>`):`<div class="price">${esc(p.price_text)}</div>`}
    ${deal?`<div class="pill" style="margin-top:6px">🤝 Siz uchun kelishilgan narx (ro'yxatda ${p.price}$)</div>`:""}
    ${p.held?`<div class="heldn" role="status"><i></i><span>${p.held==="mine"?`<b>Siz uchun band.</b> Buyurtmangiz toʻlov yoki chek tekshiruvini kutmoqda — holatini «Buyurtmalar»da koʻring.`:`<b>Hozir band.</b> Boshqa mijoz buyurtma bergan va toʻlovi kutilmoqda. Toʻlov boʻlmasa, noutbuk yana sotuvga chiqadi.`}</span></div>`:""}
-   ${p.price?`<div class="row2" style="margin-top:10px">${p.category==="laptop"?`<button class="ghost" data-cmpwith="${p.sku}">⚖️ Solishtirish</button>`:""}<button class="ghost shb" data-share>${mIco("send")}Ulashish</button></div>`:""}${m?`<div class="msg">${m}</div>`:""}</div>
+   ${p.price?`<div class="row2" style="margin-top:10px">${p.category==="laptop"?`<button class="ghost shb" data-cmpwith="${p.sku}">${IC.compare}Solishtirish</button>`:""}<button class="ghost shb" data-share>${mIco("send")}Ulashish</button></div>`:""}${m?`<div class="msg">${m}</div>`:""}</div>
   ${p.category==="laptop"?`<div class="sect"><div class="tiles">${[["Protsessor",p.cpu],["RAM",p.ram?p.ram+" GB":null],["SSD",p.ssd],["Ekran",p.screen]].filter(x=>x[1]).map(([k,v])=>`<div class="tile"><span>${k}</span><b>${esc(String(v).replace(/\s*\(.*?\)/,""))}</b></div>`).join("")}</div></div>`:""}
   <div class="sect"><h3>Holati</h3><dl class="kv">
    ${p.battery?`<dt>Batareya</dt><dd>${p.battery}%${p.battery_hours?" · "+esc(p.battery_hours):""}<div class="bar"><i style="width:${p.battery}%"></i></div></dd>`:""}
@@ -776,6 +794,23 @@ async function loadOffices(){ if(S.offices) return; try{ const r=await fetch(`${
 let timer; function startTimer(){ clearInterval(timer); const end=S.order.reserved_until; const tick=()=>{ const el=$("timer"); if(!el) return clearInterval(timer); let s=Math.max(0,Math.round((end-Date.now())/1000)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60); s%=60; el.textContent=`${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; }; tick(); timer=setInterval(tick,1000); }
 // Remember the buyer's details in Telegram Cloud Storage (per user, synced across devices).
 const CS = { get(k){ return new Promise(r=>{ try{ tg?.CloudStorage ? tg.CloudStorage.getItem(k,(e,v)=>r(e?null:v)) : r(null); }catch(x){ r(null); } }); }, set(k,v){ try{ tg?.CloudStorage?.setItem(k, String(v??"")); }catch(x){} } };
+// Saved laptops: a list of SKUs in the same per-user cloud storage, with a copy on this phone for a fast start and for
+// old Telegram versions. The cloud list is re-read before every change, so a second phone's saves are kept; when it
+// can't be read, only the phone copy changes and the cloud list is left alone.
+const FAV_MAX = 50, favKey = () => "ng_fav_"+(S.me?.user?.id||"");
+const favParse = v => String(v||"").split(",").filter(x=>/^[\w-]{2,20}$/.test(x)).slice(0,FAV_MAX);
+const favLocal = v => { try{ if(v!==undefined) localStorage.setItem(favKey(), v.join(",")); return favParse(localStorage.getItem(favKey())); }catch(x){ return v||[]; } };
+const favCloud = () => new Promise(r=>{ const t=setTimeout(()=>r(null),3000), done=v=>{ clearTimeout(t); r(v); };
+  try{ if(!tg?.CloudStorage||!tg.isVersionAtLeast?.("6.9")) return done(null); tg.CloudStorage.getItem("fav",(e,v)=>done(e?null:favParse(v))); }catch(x){ done(null); } });
+async function favLoad(){ S.fav=favLocal(); const c=await favCloud(); if(!c||favSave._n) return; const same=c.join()===S.fav.join(); S.fav=favLocal(c); if(!same && ["home","product"].includes(S.screen) && !$("sb") && document.activeElement?.id!=="q") render(); }
+const favHas = p => S.fav.includes(p.sku);
+const heart = p => `<button class="hrt" data-fav="${esc(p.sku)}" aria-pressed="${favHas(p)}" aria-label="${esc(title(p))} — saqlash"><span>${HEART}</span></button>`;
+function favSave(sku){
+  const on=!S.fav.includes(sku), apply=l=>on?[sku,...l.filter(x=>x!==sku)].slice(0,FAV_MAX):l.filter(x=>x!==sku);
+  S.fav=favLocal(apply(S.fav)); favSave._n=(favSave._n||0)+1;
+  favSave._q=(favSave._q||Promise.resolve()).then(async()=>{ const c=await favCloud(); if(c){ const l=apply(c); CS.set("fav", l.join(",")); if(favSave._n===1) S.fav=favLocal(l); } }).catch(()=>{}).then(()=>{ favSave._n--; });
+  return on;
+}
 async function startCheckout(){
   const saved = JSON.parse((await CS.get("buyer")) || "null") || {};
   for (const k of ["name","phone","region","city","office"]) if (!S.form[k] && saved[k]) S.form[k] = saved[k];
@@ -831,6 +866,10 @@ document.addEventListener("click", async e=>{
   if("cbverify" in d){ if(!tg?.requestContact) return toast("Telegram'ni yangilang"); tg.requestContact(async ok=>{ if(!ok) return; for(let i=0;i<6;i++){ await new Promise(r=>setTimeout(r,1200)); S.cb=await api("cb").catch(()=>S.cb); if(S.cb.phone_verified) break; } toast(S.cb.phone_verified?"✅ Raqam tasdiqlandi":"Raqam hali kelmadi — birozdan so'ng qayta oching"); render(); }); return; }
   if(d.filter){ S.filter=d.filter; try{ tg?.HapticFeedback?.selectionChanged(); }catch(x){} return render(); }
   if(d.open){ S.from=S.screen==="compare"?"compare":null; S.pid=d.open; go("product"); haptic(); api("view",{sku:d.open}).catch(()=>{}); return; }
+  if(d.fav){ const on=favSave(d.fav); haptic(); toast(on?"Saqlandi":"Saqlanganlardan olindi");
+    if(S.screen==="home" && S.filter==="fav") return render();
+    document.querySelectorAll(`[data-fav="${d.fav}"]`).forEach(b=>{ b.setAttribute("aria-pressed",on); b.classList.toggle("pop",on); });
+    const c=document.querySelector(".chips"); if(c){ const x=c.scrollLeft; c.outerHTML=chipRow(); document.querySelector(".chips").scrollLeft=x; } return; }
   if("menu" in d) return menuSheet();
   if("themeToggle" in d){ $("sb")?.remove(); const next=THEMES[(THEMES.indexOf(themePref())+1)%3]; try{ localStorage.setItem("ng-theme",next); }catch(e){} haptic(); theme(); render(); toast("Mavzu: "+THEME_NAME[next]); return; }
   if("sortsheet" in d) return sortSheet();
@@ -911,9 +950,9 @@ try{ tg?.onEvent?.("activated", refresh); }catch(x){}
   try{
     const sp = tg.initDataUnsafe?.start_param || (location.hash.match(/p=([\w-]+)/)||[])[1] || "";
     let cached=null; try{ cached=JSON.parse(localStorage.getItem("ng_boot")||"null"); }catch(x){}
-    if(cached?.me && !sp && location.hash!=="#admin"){ S.me=cached.me; S.items=cached.items||[]; S.deals=cached.deals||{}; render(); }
+    if(cached?.me && !sp && location.hash!=="#admin"){ S.me=cached.me; S.items=cached.items||[]; S.deals=cached.deals||{}; S.fav=favLocal(); render(); }
     const fresh = await api("boot",{start:sp});
-    S.me=fresh.me; S.items=fresh.items; S.deals=fresh.deals||{};
+    S.me=fresh.me; S.items=fresh.items; S.deals=fresh.deals||{}; favLoad();
     try{ localStorage.setItem("ng_boot", JSON.stringify(fresh)); }catch(x){}
     S.items.slice(0,4).forEach(p=>{ const u=(p.thumbs||p.photos||[])[0]; if(u) (new Image()).src=u; });
     try{ if(tg.isVersionAtLeast?.("8.0")){ tg.checkHomeScreenStatus(s=>{ S.home=s; if(S.screen==="home") render(); }); tg.onEvent("homeScreenAdded",()=>{ S.home="added"; toast("✅ Bosh ekranga qo'shildi"); render(); }); } }catch(x){}
