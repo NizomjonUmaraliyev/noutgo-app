@@ -243,10 +243,21 @@ button:active,.card:active{transform:scale(.97)}
 .shp .shi{flex:none;width:84px;height:63px;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--muted)}.shp .shi img{width:100%;height:100%;object-fit:cover;display:block}.shp .shi svg{width:26px;height:26px}
 .shp .shx{flex:1;min-width:0}.shp .shx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3;overflow-wrap:anywhere}.shp .shx small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shp .shx span{display:block;margin-top:4px;font-size:15px;font-weight:700}
 .shb{display:inline-flex;align-items:center;justify-content:center;gap:7px}.shb svg{width:17px;height:17px}
+/* laptop picker: 3 questions in one sheet (steps from 21st 29790, rewritten in our style) */
+.pkb{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:10px 16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--fg);font:inherit;text-align:left}
+.pkb>svg{flex:none;width:22px;height:22px}.pkb>svg:last-child{width:16px;height:16px;color:var(--muted)}.pkb span{flex:1;min-width:0}.pkb b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}.pkb small{display:block;color:var(--muted);font-size:12.5px}
+.pkp{display:flex;gap:6px;margin:0 2px 14px}.pkp i{flex:1;height:4px;border-radius:2px;background:var(--line)}.pkp i.on{background:var(--btn)}
+.pks h3{margin:0 2px 4px;font-size:19px;line-height:1.25;letter-spacing:-.02em;outline:none}.pks .pkn{margin:0 2px 14px;color:var(--muted);font-size:13px}
+.pks .mrow{min-height:52px}.pks .pkd{width:20px;height:20px;flex:none;border-radius:50%;border:1.6px solid color-mix(in srgb,var(--muted) 60%,transparent);display:grid;place-items:center}.pks [aria-checked="true"] .pkd{border-color:var(--btn)}.pks [aria-checked="true"] .pkd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--btn)}
+.pkr{display:flex;gap:12px;width:100%;align-items:flex-start;padding:10px;margin-bottom:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--fg);font:inherit;text-align:left}
+.pkr .shi{flex:none;width:96px;height:72px;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--muted)}.pkr .shi img{width:100%;height:100%;object-fit:cover;display:block}.pkr .shi svg{width:26px;height:26px}
+.pkr .pkx{flex:1;min-width:0}.pkr b{display:block;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}.pkr .pkm{display:block;margin-top:2px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.pkr .pkm small{font-size:12px;font-weight:500;color:var(--muted)}
+.pkw{display:flex;gap:6px;margin-top:4px;font-size:12.5px;line-height:1.35;color:var(--muted)}.pkw svg{flex:none;width:14px;height:14px;margin-top:1px;color:var(--fg)}.pkw.no,.pkw.no svg{color:var(--warn)}
+.pkf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pkf .mclose{padding:0 10px}.pkf .mclose:only-child{grid-column:1/-1}
 /* look 7 "Qora-oq soft": owner-only preview, on only when data-look="7" (set for S.me.role==="admin") */
 :root[data-look="7"]{--up:0 0 0 1px rgba(14,14,14,.045),0 1px 1px rgba(14,14,14,.05),0 3px 6px rgba(14,14,14,.05),0 12px 26px -6px rgba(14,14,14,.13),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(14,14,14,.035);--dn:inset 0 0 0 1px rgba(14,14,14,.05),inset 0 2px 4px rgba(14,14,14,.09),inset 0 6px 14px rgba(14,14,14,.045),0 1px 0 #fff;--solid-bg:linear-gradient(180deg,rgba(255,255,255,.19),rgba(255,255,255,.04) 52%,transparent),#0E0E0E;--solid:0 0 0 1px #0E0E0E,0 1px 2px rgba(14,14,14,.35),0 5px 10px -2px rgba(14,14,14,.28),0 14px 24px -8px rgba(14,14,14,.38),inset 0 1.5px 0 rgba(255,255,255,.26),inset 0 -2px 3px rgba(0,0,0,.55)}
 :root[data-look="7"][data-theme="dark"]{--up:0 0 0 1px rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5),0 10px 24px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);--dn:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 2px 5px rgba(0,0,0,.6),inset 0 6px 14px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.04);--solid-bg:linear-gradient(180deg,#FFFFFF,#E4E2DD);--solid:0 0 0 1px rgba(255,255,255,.4),0 1px 2px rgba(0,0,0,.5),0 6px 14px -4px rgba(0,0,0,.6),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(14,14,14,.18)}
-[data-look="7"] .card,[data-look="7"] .shp,[data-look="7"] .mgrp,[data-look="7"] .fgrp{border-color:transparent;box-shadow:var(--up)}
+[data-look="7"] .pkb,[data-look="7"] .pkr,[data-look="7"] .card,[data-look="7"] .shp,[data-look="7"] .mgrp,[data-look="7"] .fgrp{border-color:transparent;box-shadow:var(--up)}
 [data-look="7"] .chip,[data-look="7"] .icb,[data-look="7"] .sortb.ghostb,[data-look="7"] .sect,[data-look="7"] .promo,[data-look="7"] .tabs,[data-look="7"] .brand img,[data-look="7"] .fclr{box-shadow:var(--up)}
 [data-look="7"] .fchips .chip{box-shadow:var(--up);background:var(--bg)}
 [data-look="7"] .cw,[data-look="7"] .shi,[data-look="7"] .search,[data-look="7"] .tile,[data-look="7"] .field input,[data-look="7"] .field select,[data-look="7"] .rng .tr{box-shadow:var(--dn)}
@@ -450,7 +461,7 @@ function home(){
   return `<div class="top"><div class="brand"><img src="${API}?a=logo" alt="" onerror="this.style.visibility='hidden'"><div><small>${name?`Assalomu alaykum, ${name}`:"Assalomu alaykum"}</small><b>noutgo_uz</b></div><span class="sp"></span>${S.home==="missed"?`<button class="icb" data-homescreen aria-label="Bosh ekranga qo'shish">${IC.pin}</button>`:""}<button class="icb" data-theme-toggle aria-label="Mavzu: ${THEME_NAME[themePref()]}" title="Mavzu: ${THEME_NAME[themePref()]}">${IC[themePref()==="auto"?"auto":themePref()==="light"?"sun":"moon"]}</button><button class="icb" data-menu aria-label="Menyu">${IC.menu}</button></div>
   <div class="srow"><label class="search">${IC.search}<input id="q" type="search" placeholder="Model, protsessor, RAM…" value="${esc(S.q)}"></label><button class="sortb ghostb" data-cmpwith="" aria-label="Solishtirish">${IC.compare}</button><button class="sortb" data-sortsheet aria-label="Saralash va filtr${fa?` (${fCount(S.flt)} ta filtr)`:""}">${IC.sort}${fa?`<i class="bdg" aria-hidden="true"></i>`:""}</button></div></div>
   ${S.me && !S.me.live ? `<div class="test">🧪 Test rejimi — faqat testerlar ko'radi</div>`:""}
-  ${!q && f==="all" ? `<div class="hero"><small>Tekshirilgan · b/u</small><h1>Premium noutbuklar</h1><p>Original zaryadka · 2 hafta kafolat · BTS orqali butun O'zbekiston</p></div>`:""}
+  ${!q && f==="all" ? `<div class="hero"><small>Tekshirilgan · b/u</small><h1>Premium noutbuklar</h1><p>Original zaryadka · 2 hafta kafolat · BTS orqali butun O'zbekiston</p></div>${laptops().length>1?`<button class="pkb" data-picker>${PKC.help}<span><b>Menga qaysi biri mos?</b><small>3 ta savolga javob bering</small></span>${IC.next}</button>`:""}`:""}
   ${S.me?.discount ? `<div class="promo">🎁 Birinchi noutbukingizga <b>${so(S.me.discount)} so'm</b> chegirma — avtomatik.</div>`:""}
   ${chipRow()}
   ${list.length ? sec("Noutbuklar", L) + sec("Aksessuarlar", A, L.length) : `<div class="empty">${stk("🔍")}Hech narsa topilmadi.<br><small>Boshqa filtr yoki so'z bilan qidiring.</small></div>`}`;
@@ -490,6 +501,51 @@ function fSheetLive(){
   const n=S.items.filter(p=>fActive(d)?fMatch(p,d):true).filter(p=>!fActive(d)||p.category==="laptop").length, g=$("fgo"), any=fActive(d);
   const c=$("fs")?.querySelector("[data-freset]"); if(c) c.disabled=!(any||d.sort!=="price");
   if(g){ g.disabled=n===0; g.textContent = n===0 ? "Mos noutbuk yoʻq" : any ? `${n} ta noutbukni koʻrsatish` : "Hammasini koʻrsatish"; }
+}
+/* ---------- picker: "Menga qaysi biri mos?" ----------
+   Budget is a hard limit. Purpose and screen size may be missed only when nothing fits, and the card then says what differs.
+   Every reason is read from the listing. The website has the same rules (pickFor in worker.js). */
+const PK = [
+  { k:"use", q:"Noutbuk nima uchun kerak?", o:[["study","Oʻqish va internet","Video, hujjatlar, brauzer"],["work","Ish va ofis","Koʻp oyna va dastur ochiq turadi"],["pro","Dasturlash yoki dizayn","Kamida 16 GB RAM"]] },
+  { k:"max", q:"Byudjetingiz qancha?", o:[[250,"250$ gacha"],[350,"350$ gacha"],[500,"500$ gacha"],[0,"Farqi yoʻq","Hammasini koʻrib chiqamiz"]] },
+  { k:"size", q:"Ekran qanday boʻlsin?", o:[["s","Ixcham","14″ gacha, olib yurishga qulay"],["l","Katta","15″ va undan katta"],["any","Farqi yoʻq"]] } ];
+const inches = p => { const m=String(p.screen||"").match(/(\d{2}(?:\.\d+)?)\s*["″]/)||String(p.model).match(/(\d{2}(?:\.\d+)?)\s*["″]/); return m?Number(m[1]):null; };
+function pickFor(list, a){
+  const ramOk = p => a.use!=="pro" || p.ram>=16, sizeOk = p => a.size==="any" || (inches(p)!=null && (a.size==="s" ? inches(p)<15 : inches(p)>=15));
+  const miss = p => (ramOk(p)?0:1)+(sizeOk(p)?0:1);
+  const more = a.use==="study" ? ()=>0 : (x,y)=>(y.ram||0)-(x.ram||0);
+  const all = list.filter(p=>p.category==="laptop" && priceOf(p)>0 && (!a.max || priceOf(p)<=a.max)).sort((x,y)=>(!!x.held-!!y.held)||miss(x)-miss(y)||more(x,y)||priceOf(x)-priceOf(y));
+  const exact = all.filter(p=>!miss(p));
+  return { exact:exact.length>0, items:(exact.length?exact:all).slice(0,3).map(p=>({ p, ramOk:ramOk(p), sizeOk:sizeOk(p) })) };
+}
+const PKC = { ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20M9 9.5l2 2 4-4"/></svg>' };
+const pkLabel = (k,v) => PK.find(x=>x.k===k).o.find(o=>o[0]===v)?.[1] || "";
+function pickSheet(){
+  haptic(); if(!S.pk) S.pk={i:0};
+  document.body.insertAdjacentHTML("beforeend",`<div class="sheet-bg" id="sb"><div class="sheet msheet pks" role="dialog" aria-label="Menga qaysi biri mos?" id="pks"></div></div>`);
+  pickPaint();
+}
+function pickPaint(){
+  const el=$("pks"), a=S.pk, i=a.i; if(!el) return;
+  const bar=`<i class="grab" aria-hidden="true"></i><div class="pkp" aria-hidden="true">${PK.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>`;
+  if(i<PK.length){ const q=PK[i], mln=v=>`≈${(v*(S.me?.rate||12000)/1e6).toFixed(1).replace(".",",")} mln soʻm`;
+    el.innerHTML=`${bar}<h3 tabindex="-1" id="pkq">${q.q}</h3><p class="pkn">${i+1}-savol, jami ${PK.length} ta</p>
+     <div class="mgrp" role="radiogroup" aria-labelledby="pkq">${q.o.map(([v,t,s])=>`<button class="mrow" role="radio" aria-checked="${a[q.k]===v}" data-pick="${v}"><span class="pkd" aria-hidden="true"></span><span class="mx"><b>${t}</b>${s||(q.k==="max"&&v)?`<small>${s||mln(v)}</small>`:""}</span></button>`).join("")}</div>
+     <div class="pkf">${i?`<button class="mclose" data-pickback>Orqaga</button>`:""}<button class="mclose" data-close>Yopish</button></div>`;
+  } else { const r=pickFor(S.items,a), n=r.items.length;
+    const why = ({p,ramOk,sizeOk}) => { const L=[], sz=inches(p), line=(ok,t)=>L.push(`<span class="pkw ${ok?"":"no"}">${ok?PKC.ok:TI.warn}<span>${esc(t)}</span></span>`);
+      if(p.held) line(false,p.held==="mine"?"Siz uchun band":"Hozir band, boshqa mijoz buyurtma bergan");
+      if(p.ram) line(ramOk,`${p.ram} GB RAM${ramOk?"":" — 16 GB emas"}`);
+      if(sz) line(sizeOk,`${sz}″ ekran${/sensorli/i.test(p.screen||"")?", sensorli":""}${sizeOk?"":a.size==="s"?" — ixcham emas":" — katta emas"}`);
+      if(a.use==="pro" && /snapdragon/i.test(p.cpu||p.model)) line(false,"Snapdragon (ARM): baʼzi dasturlar ishlamasligi mumkin, avval adminga yozing");
+      return L.join(""); };
+    el.innerHTML=`${bar}<h3 tabindex="-1" id="pkq">${!n?"Bu byudjetda hozir noutbuk yoʻq":r.exact?(n>1?"Sizga moslari":"Sizga mosi"):"Toʻliq mosi hozir yoʻq, eng yaqinlari"}</h3><p class="pkn">${["use","max","size"].map(k=>a[k]===0||a[k]==="any"?"":pkLabel(k,a[k])).filter(Boolean).join(" · ")}</p>
+     ${r.items.map(x=>{ const p=x.p, im=(p.thumbs||p.photos)[0]; return `<button class="pkr" data-open="${p.sku}"><span class="shi">${im?`<img src="${im}" alt="" loading="lazy">`:IC.laptop}</span><span class="pkx"><b>${esc(title(p))}</b><span class="pkm">${money(p)} <small>${somHint(p)}</small></span>${why(x)}</span></button>`; }).join("")}
+     ${n?"":`<button class="mainbtn fgo" data-pickask style="margin:0 0 10px">Adminga yozish</button>`}
+     <div class="pkf"><button class="mclose" data-pickreset>Qaytadan</button><button class="mclose" data-close>Yopish</button></div>`;
+  }
+  el.scrollTop=0; $("pkq")?.focus({preventScroll:true});
 }
 function product(){
   const p = S.items.find(x=>x.sku===S.pid); if (!p) return `<div class="empty">Topilmadi</div>`;
@@ -865,12 +921,17 @@ document.addEventListener("click", async e=>{
   if("cbclaim" in d){ const date=$("cbdate")?.value, laptop=($("cblap")?.value||"").trim(), note=""; if(!date||laptop.length<2) return toast("Sana va modelni kiriting"); t.disabled=true; await api("cb_claim",{date,laptop,note}); celebrate("🧾","So'rov yuborildi","Admin tekshirib, bot orqali xabar beradi"); S.cb=await api("cb"); return render(); }
   if("cbverify" in d){ if(!tg?.requestContact) return toast("Telegram'ni yangilang"); tg.requestContact(async ok=>{ if(!ok) return; for(let i=0;i<6;i++){ await new Promise(r=>setTimeout(r,1200)); S.cb=await api("cb").catch(()=>S.cb); if(S.cb.phone_verified) break; } toast(S.cb.phone_verified?"✅ Raqam tasdiqlandi":"Raqam hali kelmadi — birozdan so'ng qayta oching"); render(); }); return; }
   if(d.filter){ S.filter=d.filter; try{ tg?.HapticFeedback?.selectionChanged(); }catch(x){} return render(); }
-  if(d.open){ S.from=S.screen==="compare"?"compare":null; S.pid=d.open; go("product"); haptic(); api("view",{sku:d.open}).catch(()=>{}); return; }
+  if(d.open){ $("sb")?.remove(); S.from=S.screen==="compare"?"compare":null; S.pid=d.open; go("product"); haptic(); api("view",{sku:d.open}).catch(()=>{}); return; }
   if(d.fav){ const on=favSave(d.fav); haptic(); toast(on?"Saqlandi":"Saqlanganlardan olindi");
     if(S.screen==="home" && S.filter==="fav") return render();
     document.querySelectorAll(`[data-fav="${d.fav}"]`).forEach(b=>{ b.setAttribute("aria-pressed",on); b.classList.toggle("pop",on); });
     const c=document.querySelector(".chips"); if(c){ const x=c.scrollLeft; c.outerHTML=chipRow(); document.querySelector(".chips").scrollLeft=x; } return; }
   if("menu" in d) return menuSheet();
+  if("picker" in d) return pickSheet();
+  if(d.pick!=null){ const q=PK[S.pk.i]; S.pk[q.k]=q.o.find(o=>String(o[0])===d.pick)[0]; S.pk.i++; try{ tg?.HapticFeedback?.selectionChanged(); }catch(x){} return pickPaint(); }
+  if("pickback" in d){ S.pk.i--; return pickPaint(); }
+  if("pickreset" in d){ S.pk={i:0}; return pickPaint(); }
+  if("pickask" in d){ const a=S.pk; $("sb")?.remove(); return tg?.openTelegramLink?.(`https://t.me/noutgo?text=${encodeURIComponent(`Assalomu alaykum! Noutbuk kerak: ${[pkLabel("use",a.use), a.max?pkLabel("max",a.max):"", a.size==="any"?"":pkLabel("size",a.size)+" ekran"].filter(Boolean).join(", ")}. Shunaqasi kelsa, yozib qoʻyasizmi?`)}`); }
   if("themeToggle" in d){ $("sb")?.remove(); const next=THEMES[(THEMES.indexOf(themePref())+1)%3]; try{ localStorage.setItem("ng-theme",next); }catch(e){} haptic(); theme(); render(); toast("Mavzu: "+THEME_NAME[next]); return; }
   if("sortsheet" in d) return sortSheet();
   if(d.setsort){ if(S.fd&&$("fs")){ S.fd.sort=d.setsort; try{ tg?.HapticFeedback?.selectionChanged(); }catch(x){} return fSheetPaint(); } S.sort=d.setsort; $("sb")?.remove(); return render(); }
